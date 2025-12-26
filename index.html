@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Marks Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page__header">
+      <h1>Student Marks Calculator</h1>
+      <p>Enter subjects and marks to get total, average, percentage, and grade.</p>
+    </header>
+
+    <section class="card">
+      <div class="card__header">
+        <div>
+          <h2>Subjects</h2>
+          <p>Add or remove subjects as needed.</p>
+        </div>
+        <div class="card__actions">
+          <button id="add-subject" type="button" class="btn btn--ghost">+ Add Subject</button>
+          <button id="reset" type="button" class="btn btn--ghost">Clear All</button>
+        </div>
+      </div>
+
+      <form id="marks-form">
+        <div id="subjects-list" class="subjects">
+          <!-- Subject rows injected by script.js -->
+        </div>
+
+        <div class="form-actions">
+          <button id="calculate" type="submit" class="btn btn--primary">Calculate</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card__header">
+        <h2>Results</h2>
+      </div>
+      <div id="results" class="results">
+        <div class="results__item">
+          <span class="label">Total Marks</span>
+          <span id="total" class="value">-</span>
+        </div>
+        <div class="results__item">
+          <span class="label">Average</span>
+          <span id="average" class="value">-</span>
+        </div>
+        <div class="results__item">
+          <span class="label">Percentage</span>
+          <span id="percentage" class="value">-</span>
+        </div>
+        <div class="results__item">
+          <span class="label">Grade</span>
+          <span id="grade" class="value">-</span>
+        </div>
+        <div class="results__item results__item--full">
+          <span class="label">Remarks</span>
+          <span id="remarks" class="value">Enter marks and click Calculate.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <template id="subject-row-template">
+    <div class="subject-row">
+      <input type="text" name="subject" class="input input--text" placeholder="Subject name" aria-label="Subject name">
+      <input type="number" name="mark" class="input input--number" placeholder="Marks (0-100)" aria-label="Marks" min="0" max="100" step="1">
+      <button type="button" class="btn btn--icon remove-row" aria-label="Remove subject">✕</button>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
